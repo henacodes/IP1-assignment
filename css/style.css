@@ -43,6 +43,15 @@ h2 {
     letter-spacing: 2px;
 }
 
+h2::before {
+    content: "// ";
+    color: hsl(37, 91%, 55%);   /* accent orange */
+}
+
+h2 + p::first-line {
+    font-weight: 600;
+}
+
 h3 {
     color: hsl(212, 69%, 39%);      /* the same blue in HSL */
     font-size: 1.2rem;
@@ -50,11 +59,6 @@ h3 {
 
 mark {
     background-color: rgba(245, 166, 35, 0.35);   /* see-through orange */
-}
-
-a {
-    color: #1f5fa8;
-    text-decoration: none;   /* removes the underline */
 }
 
 blockquote {
@@ -83,12 +87,30 @@ code, pre {
     cursor: pointer;
 }
 
+.btn:hover {
+    background-color: #174a84;    /* darker blue */
+}
+
 .btn-secondary {
     background-color: #5a6b7d;
 }
 
+.btn-secondary:hover {
+    background-color: #445566;
+}
+
+[class*="btn"] {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
 .card {
     background-color: white;
+    transition: background-color 0.2s ease;
+}
+
+.card:hover {
+    background-color: #fdfdfd;
 }
 
 /* ---------- Contact ---------- */
@@ -117,4 +139,63 @@ h2 + p {
 /* general sibling: every label after a legend in the same fieldset */
 legend ~ label {
     font-weight: 600;
+}
+
+/* ---------- Forms ---------- */
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+    border: 2px solid #1f5fa8;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+abbr[title] {
+    cursor: help;
+    text-decoration: underline dotted;
+}
+
+/* ---------- Link states ---------- */
+a {
+    text-decoration: none;   /* removes default underline */
+}
+
+a:link    { color: #1f5fa8; }     /* not visited yet */
+a:visited { color: #6a3fa0; }     /* already visited */
+a:hover   { color: hsl(37, 91%, 45%); text-decoration: underline; }
+a:active  { color: #b03a2e; }     /* while the mouse button is down */
+
+/* ---------- Link icons ---------- */
+a[href^="https"]::after {
+    content: " ↗";            /* leaves this site */
+}
+
+a[href^="mailto"]::before {
+    content: "✉ ";
+}
+
+a[href^="tel"]::before {
+    content: "☎ ";
+}
+
+a[download]::before {
+    content: "⬇ ";
+}
+
+main a[href$=".html"]::after {
+    content: " →";
+}
+
+/* ---------- Lists & Tables (Lab 18) ---------- */
+/* first step of every ordered list */
+ol li:first-child {
+    font-weight: 600;
+}
+
+/* striped table rows */
+tbody tr:nth-child(even) {
+    background-color: #eef2f7;
 }
