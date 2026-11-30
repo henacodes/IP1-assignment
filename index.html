@@ -16,13 +16,13 @@
     <canvas id="logo" width="120" height="120">Henok Ayenew logo</canvas>
     <h1>Henok</h1>
     <img src="images/profile.jpg" alt="Portrait of Henok smiling" title="Henok" width="200" height="200">
-    <p>Software Engineering student and aspiring web developer.</p>
-    <button type="button" onclick="document.getElementById('hireDialog').showModal()">Hire me</button>
+    <p class="tagline">Software Engineering student and aspiring web developer.</p>
+    <button type="button" class="btn" onclick="document.getElementById('hireDialog').showModal()">Hire me</button>
     <dialog id="hireDialog">
       <h2>Available for internships</h2>
       <p>I am available for internships and freelance web projects from June 2027.</p>
       <p><a href="#contact">Send me a message</a> or <a href="files/cv.pdf" download>download my CV</a>.</p>
-      <button type="button" onclick="document.getElementById('hireDialog').close()">Close</button>
+      <button type="button" class="btn btn-secondary" onclick="document.getElementById('hireDialog').close()">Close</button>
     </dialog>
     <nav>
       <a href="#about">About</a> |
@@ -133,24 +133,24 @@
 
     <section id="projects">
       <h2>Projects</h2>
-      <article>
+      <article class="card">
         <h3>Simple Calculator</h3>
         <img src="images/project-calculator.png" alt="Screenshot of the calculator showing 12 + 30 = 42" width="400" height="250">
         <p>A calculator that adds, subtracts, multiplies and divides.</p>
       </article>
 
-      <article>
+      <article class="card">
         <h3>Library Management System</h3>
         <img src="images/project-library.png" alt="Screenshot of the Library Management System console" width="400" height="250">
         <p>A console program for borrowing and returning books.</p>
       </article>
 
-      <article>
+      <article class="card">
         <h3>Student Record System</h3>
         <p>A console application for managing university student courses and grades.</p>
       </article>
 
-      <article>
+      <article class="card">
         <h3>My First Program</h3>
         <p>The first thing I wrote in Python was <code>print("Hello, World!")</code>. Later I wrote this loop:</p>
         <pre><code>for i in range(3):
@@ -158,7 +158,7 @@
 </code></pre>
       </article>
 
-      <article>
+      <article class="card">
         <h3>C++ Hello World</h3>
         <p>My first C++ program using the standard library:</p>
         <pre><code>#include &lt;iostream&gt;
@@ -329,8 +329,8 @@ int main() {
           <label for="copy">Send me a copy of this message</label>
         </fieldset>
 
-        <button type="submit">Send Message</button>
-        <button type="reset">Clear</button>
+        <button type="submit" class="btn">Send Message</button>
+        <button type="reset" class="btn btn-secondary">Clear</button>
       </form>
     </section>
   </main>
