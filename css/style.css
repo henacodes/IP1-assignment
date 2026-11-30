@@ -37,12 +37,17 @@ main {
 header {
     text-align: center;
     padding: 2rem 1rem;
+    background-image: url("../images/pattern.png"),
+                      linear-gradient(135deg, #1f5fa8, #0b2d55);
+    color: white;
 }
 
 footer {
     text-align: center;
     padding: 1.5rem 1rem;
     margin-top: 3rem;
+    background-color: #22313f;
+    color: rgba(255, 255, 255, 0.8);
 }
 
 #logo,
@@ -54,6 +59,35 @@ header img {
 header img {
     border: 4px solid white;
     border-radius: 50%;   /* rounds the corners into a circle */
+}
+
+/* Specificity overrides for header text */
+header h1 {
+    color: white;                        /* beats h1 (1 point) */
+}
+
+header .tagline {
+    color: rgba(255, 255, 255, 0.85);   /* 85% white */
+}
+
+header nav a:link,
+header nav a:visited {
+    color: white;                        /* beats a:link (11 points) */
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+header nav a:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+header .btn {
+    background-image: none;
+    background-color: hsl(37, 91%, 55%);
+    color: #22313f;
+}
+
+header .btn:hover {
+    background-color: hsl(37, 91%, 48%);
 }
 
 /* ---------- Headings ---------- */
@@ -113,6 +147,7 @@ aside {
 
 aside {
     border-left: 6px solid hsl(37, 91%, 55%);
+    background-image: radial-gradient(circle at top left, #fff3dc, white 70%);
 }
 
 /* ---------- Components ---------- */
@@ -125,6 +160,7 @@ aside {
 
 .btn {
     background-color: #1f5fa8;
+    background-image: linear-gradient(135deg, #1f5fa8, #174a84);
     color: white;
     font-family: inherit;      /* buttons do not inherit fonts by default */
     font-size: 1rem;
@@ -132,6 +168,7 @@ aside {
     cursor: pointer;
     padding: 0.6rem 1.2rem;
     margin: 0.5rem 0.25rem 0 0;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
 }
 
 .btn:hover {
@@ -140,6 +177,7 @@ aside {
 
 .btn-secondary {
     background-color: #5a6b7d;
+    background-image: none;
 }
 
 .btn-secondary:hover {
@@ -164,6 +202,15 @@ aside {
     background-color: #fdfdfd;
 }
 
+.card img {
+    opacity: 0.85;
+    transition: opacity 0.2s ease;
+}
+
+.card:hover img {
+    opacity: 1;
+}
+
 .card img,
 video {
     display: block;
@@ -178,7 +225,16 @@ iframe {
 
 /* ---------- Contact ---------- */
 #contact {
-    background-color: #e8eef6;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.88)),
+                      url("../images/contact-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* ---------- Modal Dialog ---------- */
+dialog::backdrop {
+    background-color: rgba(11, 45, 85, 0.6);   /* blue-tinted dimming */
 }
 
 /* ---------- Combinators & Navigation ---------- */
